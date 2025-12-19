@@ -1,15 +1,25 @@
 import axios from 'axios';
 
-// Базовый URL будет подставляться через прокси в vite.config.js
-const API_URL = '/api/travels';
+// Интерфейс должен строго соответствовать полям в Java
+export interface TravelRecord {
+    id?: number;
+    title: string;
+    location: string;
+    cost: number;
+    imageUrl: string;
+    description: string;
+    isPublic: boolean;
+}
 
-export const travelService = {
-    // Получить публичные путешествия других пользователей
-    getPublicTravels: () => axios.get(`${API_URL}/public`),
+// URL вашего Spring Boot бэкенда
+const API_URL = 'http://localhost:8080/api/travels';
 
-    // Создать свою запись
-    createEntry: (data) => axios.post(API_URL, data),
+// Именованный экспорт для получения данных
+export const getPublicTravels = () => {
+    return axios.get<TravelRecord[]>(`${API_URL}/public`);
+};
 
-    // Получить только свои записи (позже добавим userId)
-    getMyTravels: () => axios.get(`${API_URL}/my`)
+// Именованный экспорт для создания данных
+export const createTravel = (data: TravelRecord) => {
+    return axios.post<TravelRecord>(API_URL, data);
 };
